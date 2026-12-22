@@ -117,6 +117,10 @@ main>section{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 @media(max-width:960px){.qyb{grid-template-columns:1fr!important}.qyf{width:auto;height:calc(var(--a,0) * 20%)}.qy{display:grid!important;grid-template-columns:96px 1fr;grid-template-rows:auto auto 1fr;column-gap:16px;align-items:center}.qy .qyh{grid-column:1/-1;margin-bottom:6px!important}.qy .qv{grid-column:1;grid-row:2/4;height:72px}.qy h3{grid-column:2;margin:0}.qmore{grid-column:2;padding-top:6px;margin-top:0}.pbg{grid-template-columns:1fr}.pbi{padding:20px}.pbh h3{font-size:1.6rem}}
 @media(prefers-reduced-motion:reduce){.pbm,.pbw{transition:none}}
 </style><style id="dec-2026">
+/* closed menu never blocks the page */
+.nav{pointer-events:none!important}.nav .nb,.nav.op .mn{pointer-events:auto!important}.nav:not(.op) .mn,.nav:not(.op) .mn *{pointer-events:none!important}
+@media(max-width:900px){.nav:not(.op) .mn{visibility:hidden}}
+@media(max-width:640px){.cg,.vgrid,.st,.pfg,.vteams,.cats,.fml{overscroll-behavior-x:contain}}
 /* teammate photos */
 .vav.vph{filter:none!important;width:52px!important;height:52px!important;flex:none;background-size:cover!important;background-position:center!important;border:2px solid rgba(255,255,255,.85)!important;border-radius:50%}
 .met cite.wp{display:grid;grid-template-columns:52px 1fr;gap:0 12px;align-items:center;margin-top:12px}.met cite.wp .vph{grid-row:span 2}.met cite.wp b,.met cite.wp>span:last-child{display:block}.met cite.wp b{align-self:end}.met cite.wp>span:last-child{align-self:start}
@@ -445,8 +449,8 @@ if('IntersectionObserver' in window){var cio=new IntersectionObserver(function(e
 })();
 
 /* CV download works even if the PDF file isn't uploaded next to index.html */
-(function(){if(typeof CVB==='undefined')return;var url=null;
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="Mehnuba-Mohsin-CV.pdf"]');if(!a)return;e.preventDefault();
+(function(){if(typeof CVB==='undefined')return;var url=null,real=false;if(/^http/.test(location.protocol))fetch('Mehnuba-Mohsin-CV.pdf',{method:'HEAD'}).then(function(r){real=r.ok}).catch(function(){});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="Mehnuba-Mohsin-CV.pdf"]');if(!a||real||a.href.indexOf('blob:')===0)return;e.preventDefault();
 if(!url){var bin=atob(CVB),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}))}
 var d=document.createElement('a');d.href=url;d.download='Mehnuba-Mohsin-CV.pdf';document.body.appendChild(d);d.click();d.remove();},true)})();
 
